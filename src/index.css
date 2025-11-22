@@ -8,89 +8,185 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
+    /* Deep Void Background - Cyber Security Theme */
+    --background: 240 10% 4%;
     --foreground: 210 40% 98%;
 
-    --card: 222.2 84% 4.9%;
+    /* Glass Card System */
+    --card: 240 10% 8%;
     --card-foreground: 210 40% 98%;
+    --glass-border: 0 0% 100%;
+    --glass-bg: 240 10% 15%;
 
-    --popover: 222.2 84% 4.9%;
+    --popover: 240 10% 8%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    /* Trust Status Colors */
+    --trust-safe: 142 76% 56%;
+    --trust-safe-glow: 142 76% 56%;
+    --trust-warning: 38 92% 50%;
+    --trust-danger: 0 72% 51%;
 
-    --secondary: 217.2 32.6% 17.5%;
+    /* Primary - Neon Accent */
+    --primary: 142 76% 56%;
+    --primary-foreground: 240 10% 4%;
+    --primary-glow: 142 76% 56%;
+
+    /* Secondary Glass Surface */
+    --secondary: 240 10% 12%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 64%;
 
-    --accent: 217.2 32.6% 17.5%;
+    --accent: 260 80% 55%;
     --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 142 76% 56%;
+
+    --radius: 1rem;
+
+    /* Gradient Mesh Colors */
+    --gradient-from: 260 80% 25%;
+    --gradient-via: 240 60% 20%;
+    --gradient-to: 220 70% 15%;
+
+    /* 3D & Shadow System */
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-elevation: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --glow-emerald: 0 0 40px hsla(142, 76%, 56%, 0.6);
+    --glow-amber: 0 0 40px hsla(38, 92%, 50%, 0.6);
+    --glow-crimson: 0 0 40px hsla(0, 72%, 51%, 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* 3D Glassmorphism Utilities */
+  .glass-card {
+    @apply backdrop-blur-xl bg-glass-bg/20 border border-glass-border/10 rounded-2xl;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-elevated {
+    @apply backdrop-blur-2xl bg-glass-bg/30 border border-glass-border/20 rounded-2xl;
+    box-shadow: var(--shadow-elevation);
+  }
+
+  /* Animated Gradient Mesh Background */
+  .gradient-mesh {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-from)) 0%,
+      hsl(var(--gradient-via)) 50%,
+      hsl(var(--gradient-to)) 100%
+    );
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Breathing Animation */
+  @keyframes breathe {
+    0%, 100% {
+      transform: scale(1);
+      filter: drop-shadow(var(--glow-emerald));
+    }
+    50% {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 60px hsla(142, 76%, 56%, 0.8));
+    }
+  }
+
+  .breathe-safe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  /* Rotating Glow Ring */
+  @keyframes rotate-glow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .rotate-glow {
+    animation: rotate-glow 8s linear infinite;
+  }
+
+  /* Scan Line Effect */
+  @keyframes scan-line {
+    0% {
+      top: -2px;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+
+  .scan-line {
+    animation: scan-line 8s ease-in-out infinite;
+  }
+
+  /* Neumorphic Button */
+  .neuro-button {
+    @apply backdrop-blur-xl bg-primary/90 rounded-xl font-semibold transition-all duration-200;
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 hsla(var(--glass-border), 0.2);
+  }
+
+  .neuro-button:active {
+    @apply scale-95;
+    box-shadow: 
+      0 5px 15px rgba(0, 0, 0, 0.3),
+      inset 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  /* 3D Card Perspective */
+  .card-3d {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+  }
+
+  .card-3d-content {
+    transform: rotateX(2deg);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+  }
+
+  .card-3d:hover .card-3d-content {
+    transform: rotateX(0deg) translateZ(10px);
+    box-shadow: var(--shadow-elevation);
   }
 }
 
