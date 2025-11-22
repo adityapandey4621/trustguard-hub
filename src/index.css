@@ -188,6 +188,50 @@ All colors MUST be HSL.
     transform: rotateX(0deg) translateZ(10px);
     box-shadow: var(--shadow-elevation);
   }
+
+  /* Glitch Text Effect */
+  @keyframes glitch {
+    0% {
+      text-shadow: 2px 0 hsl(var(--primary)), -2px 0 hsl(var(--accent));
+    }
+    25% {
+      text-shadow: -2px 0 hsl(var(--primary)), 2px 0 hsl(var(--accent));
+    }
+    50% {
+      text-shadow: 2px 0 hsl(var(--accent)), -2px 0 hsl(var(--primary));
+    }
+    75% {
+      text-shadow: -2px 0 hsl(var(--accent)), 2px 0 hsl(var(--primary));
+    }
+    100% {
+      text-shadow: 2px 0 hsl(var(--primary)), -2px 0 hsl(var(--accent));
+    }
+  }
+
+  .glitch-text {
+    animation: glitch 3s ease-in-out infinite;
+  }
+
+  /* Danger State Breathing */
+  @keyframes breathe-danger {
+    0%, 100% {
+      transform: scale(1);
+      filter: drop-shadow(var(--glow-crimson));
+    }
+    50% {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 60px hsla(0, 72%, 51%, 0.8));
+    }
+  }
+
+  .breathe-danger {
+    animation: breathe-danger 4s ease-in-out infinite;
+  }
+
+  /* Danger Background Glow */
+  .danger-glow {
+    background: radial-gradient(circle at center, hsl(0, 72%, 51%, 0.1) 0%, hsl(var(--background)) 70%);
+  }
 }
 
 @layer base {
