@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruCheck</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="icon.png" alt="Logo" width="22" height="22">
+            <h1>TruCheck</h1>
+        </div>
+        <span class="status-badge" id="globalStatus">CHECKING</span>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-ambient-glow" id="heroAmbientGlow"></div>
+        <div class="score-ring-container">
+            <div class="ring-glow-backdrop" id="ringGlowBackdrop"></div>
+            <svg class="score-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-track" cx="50" cy="50" r="42"></circle>
+                <circle class="ring-progress" id="scoreRingProgress" cx="50" cy="50" r="42"></circle>
+            </svg>
+            <div class="ring-aura"></div>
+            <div class="ring-aura-inner"></div>
+            <div class="score-content">
+                <span id="trustScore">--</span>
+                <div class="score-label">Trust</div>
+            </div>
+        </div>
+        <div class="hero-details">
+            <div class="domain-name" id="currentDomain">Scanning page...</div>
+            <div class="formula-box" id="scoreFormula">Base 100 − 0 pts = --</div>
+            <div class="scan-stats" id="scanStats">Real-time URL + DOM inspection</div>
+        </div>
+    </section>
+
+    <div class="section-header">
+        <span>Security Factors</span>
+        <span>Result &amp; Impact</span>
+    </div>
+
+    <div class="analysis-list">
+        <div class="item">
+            <span class="label">Transport (HTTPS)</span>
+            <div class="value-group">
+                <span class="value" id="protocolStatus">Checking...</span>
+                <span class="impact-pill" id="protocolImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">Domain Age</span>
+            <div class="value-group">
+                <span class="value" id="domainAgeStatus">Checking...</span>
+                <span class="impact-pill" id="domainAgeImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">Typosquatting</span>
+            <div class="value-group">
+                <span class="value" id="typosquattingStatus">Checking...</span>
+                <span class="impact-pill" id="typosquattingImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">URL Spoofing</span>
+            <div class="value-group">
+                <span class="value" id="urlSpoofingStatus">Checking...</span>
+                <span class="impact-pill" id="urlSpoofingImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">TLD Reputation</span>
+            <div class="value-group">
+                <span class="value" id="tldStatus">Checking...</span>
+                <span class="impact-pill" id="tldImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">URL Entropy</span>
+            <div class="value-group">
+                <span class="value" id="urlEntropyStatus">Checking...</span>
+                <span class="impact-pill" id="urlEntropyImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">Sensitive Input</span>
+            <div class="value-group">
+                <span class="value" id="sensitiveInputStatus">Checking...</span>
+                <span class="impact-pill" id="sensitiveInputImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">Brand Consistency</span>
+            <div class="value-group">
+                <span class="value" id="brandMismatchStatus">Checking...</span>
+                <span class="impact-pill" id="brandMismatchImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">Urgency Cues</span>
+            <div class="value-group">
+                <span class="value" id="urgencyKeywordsStatus">Checking...</span>
+                <span class="impact-pill" id="urgencyKeywordsImpact">--</span>
+            </div>
+        </div>
+        <div class="item">
+            <span class="label">Page Integrity</span>
+            <div class="value-group">
+                <span class="value" id="pageIntegrityStatus">Checking...</span>
+                <span class="impact-pill" id="pageIntegrityImpact">--</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button id="dashboardBtn" class="btn btn-secondary">Dashboard</button>
+        <button id="scanBtn" class="btn btn-primary">Re-Scan</button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
